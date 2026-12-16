@@ -1,9 +1,5 @@
 {
-    "to_update": {
-        "height_without_blocks": "Estimate: 107.5 mm. The maker gives 62 mm for the body of the BioShake D30-T elm, and the vial opening is 45.5 mm above the base of the vial holder (well z 1.7 + depth 43.8). zDimension, 113 mm, includes the blocks under the BioShake on the IMRE-MOF deck. It is only a limit. No move uses it."
-    },
     "insert_depth": 43.8,
-    "height_without_blocks": 107.5,
     "ordering": [
         [
             "A1",

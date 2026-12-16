@@ -1,11 +1,11 @@
 {
     "to_update": {
-        "dimensions.zDimension": "Placeholder: 118.5 mm from the deck to the vial opening, including the blocks under the rack on the IMRE-MOF PipQuBot XL. It is the accepted dispense height there: Z -28.5 with a 97 mm tip under a 244 mm ceiling. wells.*.z follows from it.",
-        "insert_depth": "Placeholder: 43.8 mm from the vial opening to its floor, taken from the bioshake definition, which holds the same vial. wells.*.depth follows from it.",
-        "height_without_blocks": "Estimate: 45.5 mm from the base of the rack to the vial opening, taken from the bioshake definition, which holds the same vial (well z 1.7 + depth 43.8). It is only a limit. No move uses it."
+        "dimensions.zDimension": "Estimate: 45.5 mm from the underside of the rack to the opening of a vial in it, without any blocks. It is wells.*.z plus insert_depth.",
+        "wells.*.z": "Estimate: 1.7 mm from the underside of the rack to the inside floor of the vial, from the bioshake definition, which holds the same vial.",
+        "insert_depth": "Estimate: 43.8 mm from the vial opening to its inside floor, from the same definition. wells.*.depth follows from it."
     },
     "insert_depth": 43.8,
-    "height_without_blocks": 45.5,
+    "takes_blocks": true,
     "ordering": [
         [
             "A1",
@@ -59,7 +59,7 @@
     "dimensions": {
         "xDimension": 127.76,
         "yDimension": 85.48,
-        "zDimension": 118.5
+        "zDimension": 45.5
     },
     "wells": {
         "A1": {
@@ -69,7 +69,7 @@
             "diameter": 8.7,
             "x": 10.8,
             "y": 74.2,
-            "z": 74.7
+            "z": 1.7
         },
         "B1": {
             "depth": 43.8,
@@ -78,7 +78,7 @@
             "diameter": 8.7,
             "x": 10.8,
             "y": 54.2,
-            "z": 74.7
+            "z": 1.7
         },
         "C1": {
             "depth": 43.8,
@@ -87,7 +87,7 @@
             "diameter": 8.7,
             "x": 10.8,
             "y": 34.2,
-            "z": 74.7
+            "z": 1.7
         },
         "D1": {
             "depth": 43.8,
@@ -96,7 +96,7 @@
             "diameter": 8.7,
             "x": 10.8,
             "y": 14.2,
-            "z": 74.7
+            "z": 1.7
         },
         "A2": {
             "depth": 43.8,
@@ -105,7 +105,7 @@
             "diameter": 8.7,
             "x": 30.8,
             "y": 74.2,
-            "z": 74.7
+            "z": 1.7
         },
         "B2": {
             "depth": 43.8,
@@ -114,7 +114,7 @@
             "diameter": 8.7,
             "x": 30.8,
             "y": 54.2,
-            "z": 74.7
+            "z": 1.7
         },
         "C2": {
             "depth": 43.8,
@@ -123,7 +123,7 @@
             "diameter": 8.7,
             "x": 30.8,
             "y": 34.2,
-            "z": 74.7
+            "z": 1.7
         },
         "D2": {
             "depth": 43.8,
@@ -132,7 +132,7 @@
             "diameter": 8.7,
             "x": 30.8,
             "y": 14.2,
-            "z": 74.7
+            "z": 1.7
         },
         "A3": {
             "depth": 43.8,
@@ -141,7 +141,7 @@
             "diameter": 8.7,
             "x": 50.8,
             "y": 74.2,
-            "z": 74.7
+            "z": 1.7
         },
         "B3": {
             "depth": 43.8,
@@ -150,7 +150,7 @@
             "diameter": 8.7,
             "x": 50.8,
             "y": 54.2,
-            "z": 74.7
+            "z": 1.7
         },
         "C3": {
             "depth": 43.8,
@@ -159,7 +159,7 @@
             "diameter": 8.7,
             "x": 50.8,
             "y": 34.2,
-            "z": 74.7
+            "z": 1.7
         },
         "D3": {
             "depth": 43.8,
@@ -168,7 +168,7 @@
             "diameter": 8.7,
             "x": 50.8,
             "y": 14.2,
-            "z": 74.7
+            "z": 1.7
         },
         "A4": {
             "depth": 43.8,
@@ -177,7 +177,7 @@
             "diameter": 8.7,
             "x": 70.8,
             "y": 74.2,
-            "z": 74.7
+            "z": 1.7
         },
         "B4": {
             "depth": 43.8,
@@ -186,7 +186,7 @@
             "diameter": 8.7,
             "x": 70.8,
             "y": 54.2,
-            "z": 74.7
+            "z": 1.7
         },
         "C4": {
             "depth": 43.8,
@@ -195,7 +195,7 @@
             "diameter": 8.7,
             "x": 70.8,
             "y": 34.2,
-            "z": 74.7
+            "z": 1.7
         },
         "D4": {
             "depth": 43.8,
@@ -204,7 +204,7 @@
             "diameter": 8.7,
             "x": 70.8,
             "y": 14.2,
-            "z": 74.7
+            "z": 1.7
         },
         "A5": {
             "depth": 43.8,
@@ -213,7 +213,7 @@
             "diameter": 8.7,
             "x": 90.8,
             "y": 74.2,
-            "z": 74.7
+            "z": 1.7
         },
         "B5": {
             "depth": 43.8,
@@ -222,7 +222,7 @@
             "diameter": 8.7,
             "x": 90.8,
             "y": 54.2,
-            "z": 74.7
+            "z": 1.7
         },
         "C5": {
             "depth": 43.8,
@@ -231,7 +231,7 @@
             "diameter": 8.7,
             "x": 90.8,
             "y": 34.2,
-            "z": 74.7
+            "z": 1.7
         },
         "D5": {
             "depth": 43.8,
@@ -240,7 +240,7 @@
             "diameter": 8.7,
             "x": 90.8,
             "y": 14.2,
-            "z": 74.7
+            "z": 1.7
         },
         "A6": {
             "depth": 43.8,
@@ -249,7 +249,7 @@
             "diameter": 8.7,
             "x": 110.8,
             "y": 74.2,
-            "z": 74.7
+            "z": 1.7
         },
         "B6": {
             "depth": 43.8,
@@ -258,7 +258,7 @@
             "diameter": 8.7,
             "x": 110.8,
             "y": 54.2,
-            "z": 74.7
+            "z": 1.7
         },
         "C6": {
             "depth": 43.8,
@@ -267,7 +267,7 @@
             "diameter": 8.7,
             "x": 110.8,
             "y": 34.2,
-            "z": 74.7
+            "z": 1.7
         },
         "D6": {
             "depth": 43.8,
@@ -276,7 +276,7 @@
             "diameter": 8.7,
             "x": 110.8,
             "y": 14.2,
-            "z": 74.7
+            "z": 1.7
         }
     },
     "groups": [

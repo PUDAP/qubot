@@ -35,17 +35,18 @@ def test_polyelectric_24_vial_rack_is_a_4_by_6_grid_of_20_mm():
         for column in range(6):
             well = rack.get_well_position(f"{name}{column + 1}")
             assert (well.x, well.y) == pytest.approx((10.8 + 20 * column, 74.2 - 20 * row))
-    assert 0 < rack.get_insert_depth() < rack.get_height()
 
 
-def test_height_without_blocks_is_not_above_the_labware_height():
-    lowest = {}
-    for name in get_available_labware():
-        labware = StandardLabware(name)
-        if "height_without_blocks" in labware.definition:
-            lowest[name] = labware.definition["height_without_blocks"]
-            assert 0 < lowest[name] <= labware.get_height()
-    assert lowest == {"bioshake": 107.5, "polyelectric_24_vialrack_5000ul": 45.5}
+def test_polyelectric_24_vial_rack_height_is_the_rack_alone_without_blocks():
+    rack = StandardLabware("polyelectric_24_vialrack_5000ul")
+    # The rack and its vial are the only height here. The edge adds the blocks under the rack.
+    assert rack.definition["takes_blocks"] is True
+    for well in rack.wells:
+        assert rack.get_height(well) + rack.get_insert_depth() == pytest.approx(rack.get_height())
+    # The BioShake holds the same vial, so its vial has the same inside depth and the same floor.
+    bioshake = StandardLabware("bioshake")
+    assert rack.get_insert_depth() == bioshake.get_insert_depth()
+    assert rack.get_height("A1") == bioshake.get_height("A1")
 
 
 def test_edge_folder_adds_labware(tmp_path):

@@ -4,8 +4,8 @@ Driver, geometry, labware, and skill changes are recorded here. A site edge does
 
 ## Unreleased
 
-- Add the labware definition `polyelectric_24_vialrack_5000ul`: a 4 × 6 rack of 5 mL vials, 20 mm apart, first used by the IMRE-MOF PipQuBot XL (`pipqubot-xl`). Its height (118.5 mm, with the blocks under the rack) and its vial depth (43.8 mm) are placeholders, listed in the file under `to_update`.
-- Add `height_without_blocks` to `bioshake` (107.5 mm) and `polyelectric_24_vialrack_5000ul` (45.5 mm), whose `zDimension` includes the blocks under the labware. It is the lowest height the labware can have, for an edge that lets a calibration lower a slot. Both values are estimates. No code in this package reads them, and no target changes.
+- Add the labware definition `polyelectric_24_vialrack_5000ul`: a 4 × 6 rack of 5 mL vials, 20 mm apart, first used by the IMRE-MOF PipQuBot XL (`pipqubot-xl`). Its height (45.5 mm to the vial opening) and its vial depth (43.8 mm) are estimates, listed in the file under `to_update`.
+- The rack can have blocks screwed under it, and its height is without them. `takes_blocks: true` in the definition says so, and the edge adds the blocks. No code in this package reads it.
 
 ## 0.1.2 - 2026-11-27
 
