@@ -38,6 +38,16 @@ def test_polyelectric_24_vial_rack_is_a_4_by_6_grid_of_20_mm():
     assert 0 < rack.get_insert_depth() < rack.get_height()
 
 
+def test_height_without_blocks_is_not_above_the_labware_height():
+    lowest = {}
+    for name in get_available_labware():
+        labware = StandardLabware(name)
+        if "height_without_blocks" in labware.definition:
+            lowest[name] = labware.definition["height_without_blocks"]
+            assert 0 < lowest[name] <= labware.get_height()
+    assert lowest == {"bioshake": 107.5, "polyelectric_24_vialrack_5000ul": 45.5}
+
+
 def test_edge_folder_adds_labware(tmp_path):
     _custom(tmp_path)
     plate = StandardLabware("edge_plate", search_paths=[tmp_path])

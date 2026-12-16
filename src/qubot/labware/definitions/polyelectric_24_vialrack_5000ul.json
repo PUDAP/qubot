@@ -1,9 +1,11 @@
 {
     "to_update": {
         "dimensions.zDimension": "Placeholder: 118.5 mm from the deck to the vial opening, including the blocks under the rack on the IMRE-MOF PipQuBot XL. It is the accepted dispense height there: Z -28.5 with a 97 mm tip under a 244 mm ceiling. wells.*.z follows from it.",
-        "insert_depth": "Placeholder: 43.8 mm from the vial opening to its floor, taken from the bioshake definition, which holds the same vial. wells.*.depth follows from it."
+        "insert_depth": "Placeholder: 43.8 mm from the vial opening to its floor, taken from the bioshake definition, which holds the same vial. wells.*.depth follows from it.",
+        "height_without_blocks": "Estimate: 45.5 mm from the base of the rack to the vial opening, taken from the bioshake definition, which holds the same vial (well z 1.7 + depth 43.8). It is only a limit. No move uses it."
     },
     "insert_depth": 43.8,
+    "height_without_blocks": 45.5,
     "ordering": [
         [
             "A1",
