@@ -26,6 +26,18 @@ def test_bundled_labware_loads():
     assert "opentrons_96_tiprack_300ul" in get_available_labware()
 
 
+def test_polyelectric_24_vial_rack_is_a_4_by_6_grid_of_20_mm():
+    rack = StandardLabware("polyelectric_24_vialrack_5000ul")
+    assert rack.display_name == "Polyelectric 24 Vial Rack 5000 µL"
+    assert get_available_labware()["polyelectric_24_vialrack_5000ul"] == {
+        "rows": ["A", "B", "C", "D"], "cols": ["1", "2", "3", "4", "5", "6"]}
+    for row, name in enumerate("ABCD"):
+        for column in range(6):
+            well = rack.get_well_position(f"{name}{column + 1}")
+            assert (well.x, well.y) == pytest.approx((10.8 + 20 * column, 74.2 - 20 * row))
+    assert 0 < rack.get_insert_depth() < rack.get_height()
+
+
 def test_edge_folder_adds_labware(tmp_path):
     _custom(tmp_path)
     plate = StandardLabware("edge_plate", search_paths=[tmp_path])

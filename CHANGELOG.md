@@ -4,6 +4,8 @@ Driver, geometry, labware, and skill changes are recorded here. A site edge does
 
 ## Unreleased
 
+- Add the labware definition `polyelectric_24_vialrack_5000ul`: a 4 × 6 rack of 5 mL vials, 20 mm apart, first used by the IMRE-MOF PipQuBot XL (`pipqubot-xl`). Its height (118.5 mm, with the blocks under the rack) and its vial depth (43.8 mm) are placeholders, listed in the file under `to_update`.
+
 ## 0.1.2 - 2026-11-27
 
 - Add the importable Sartorius rLine 5-200 µL end effector as `qubot.end_effector.rline_5_200`, fixed to the existing 0.5 µL/step model specification and first used by IFIM Mini CVD (`mini-cvd-qubot`).
