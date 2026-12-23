@@ -177,8 +177,15 @@ class GrblHALController(SerialController):
         """
         return f"{command}{self.PROTOCOL_TERMINATOR}"
 
-    def _execute_checked(self, command: str, timeout: Optional[int] = None) -> str:
-        """Execute a motion-related command and require a terminal ``ok`` response."""
+    def execute_checked(self, command: str, timeout: Optional[int] = None) -> str:
+        """Send one line and return its reply, which must end in ``ok``.
+
+        ``execute`` returns whatever came back, including ``error:9``. Use this for
+        lines an edge writes itself, such as ``$X``, ``M8``, or a servo command.
+
+        Raises:
+            RuntimeError: If the reply has an ``error`` or ``ALARM`` line, or no final ``ok``.
+        """
         response = (
             self.execute(command=command)
             if timeout is None
@@ -204,7 +211,7 @@ class GrblHALController(SerialController):
         This sends the G4 P0 command which waits for all moves in the queue to complete
         before continuing. This ensures that position updates are accurate.
         """
-        self._execute_checked("G4 P0", timeout=timeout)
+        self.execute_checked("G4 P0", timeout=timeout)
 
     def _validate_axis(self, axis: str) -> str:
         """
@@ -436,7 +443,7 @@ class GrblHALController(SerialController):
             home_target = "All"
 
         self._logger.info("[%s] homing axis/axes: %s **", cmd, home_target)
-        self._execute_checked(command=cmd, timeout=90) # 90 seconds timeout for homing
+        self.execute_checked(command=cmd, timeout=90) # 90 seconds timeout for homing
         if verify_origin:
             report = self.read_status()
             self._require_verified_home(report, axis)
@@ -589,10 +596,10 @@ class GrblHALController(SerialController):
         A move that rises sends Z, then XY. A move that descends sends XY,
         then Z. The move does not detour to ``SAFE_MOVE_HEIGHT``.
         """
-        self._execute_checked("G90", timeout=timeout)
+        self.execute_checked("G90", timeout=timeout)
         ascending = position.z > self._current_position.z + self.TOLERANCE
         if needs_z_move and (ascending or not (needs_x_move or needs_y_move)):
-            self._execute_checked(f"G1 Z{position.z} F{self._z_feed}", timeout=timeout)
+            self.execute_checked(f"G1 Z{position.z} F{self._z_feed}", timeout=timeout)
             self._wait_for_move(timeout=timeout)
             self._current_position.z = position.z
             needs_z_move = False
@@ -603,14 +610,14 @@ class GrblHALController(SerialController):
             if needs_y_move:
                 move_cmd += f" Y{position.y}"
             move_cmd += f" F{feed}"
-            self._execute_checked(move_cmd, timeout=timeout)
+            self.execute_checked(move_cmd, timeout=timeout)
             self._wait_for_move(timeout=timeout)
             if needs_x_move:
                 self._current_position.x = position.x
             if needs_y_move:
                 self._current_position.y = position.y
         if needs_z_move:
-            self._execute_checked(f"G1 Z{position.z} F{self._z_feed}", timeout=timeout)
+            self.execute_checked(f"G1 Z{position.z} F{self._z_feed}", timeout=timeout)
             self._wait_for_move(timeout=timeout)
             self._current_position.z = position.z
         return self._current_position
@@ -663,7 +670,7 @@ class GrblHALController(SerialController):
             self._validate_move_positions(Position(z=self.SAFE_MOVE_HEIGHT))
 
         # Step 0: Ensure absolute mode is active
-        self._execute_checked("G90", timeout=timeout)
+        self.execute_checked("G90", timeout=timeout)
 
         if not apply_safe_z:
             move_cmd = "G1"
@@ -674,7 +681,7 @@ class GrblHALController(SerialController):
             if needs_z_move:
                 move_cmd += f" Z{position.z}"
             move_cmd += f" F{feed}"
-            self._execute_checked(move_cmd, timeout=timeout)
+            self.execute_checked(move_cmd, timeout=timeout)
             self._wait_for_move(timeout=timeout)
             if needs_x_move:
                 self._current_position.x = position.x
@@ -690,7 +697,7 @@ class GrblHALController(SerialController):
                 "Safe move: Raising Z to safe height (%s) before XY movement", self.SAFE_MOVE_HEIGHT
             )
             move_cmd = f"G1 Z{self.SAFE_MOVE_HEIGHT} F{self._z_feed}"
-            self._execute_checked(move_cmd)
+            self.execute_checked(move_cmd)
             self._wait_for_move()
             self._current_position.z = self.SAFE_MOVE_HEIGHT
             self._logger.debug("Z moved to safe height (%s)", self.SAFE_MOVE_HEIGHT)
@@ -707,7 +714,7 @@ class GrblHALController(SerialController):
             move_cmd += f" F{feed}"
 
             self._logger.debug("Executing XY move command: %s", move_cmd)
-            self._execute_checked(move_cmd)
+            self.execute_checked(move_cmd)
             self._wait_for_move()
 
             # Update position for moved axes
@@ -719,7 +726,7 @@ class GrblHALController(SerialController):
         # Step 3: Move Z to target
         if needs_z_move:
             move_cmd = f"G1 Z{position.z} F{self._z_feed}"
-            self._execute_checked(move_cmd)
+            self.execute_checked(move_cmd)
             self._wait_for_move()
             self._current_position.z = position.z
         self._logger.debug("New internal position: %s", self._current_position)

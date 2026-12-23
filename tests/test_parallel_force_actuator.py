@@ -1,3 +1,6 @@
+import threading
+import time
+
 import pytest
 
 from qubot.end_effector.parallel_force_actuator import (
@@ -65,3 +68,52 @@ def test_snapshot_keeps_a_silent_channel():
     assert snapshot["channels"]["1"]["force_n"] == 1.5
     snapshot["channels"]["1"]["force_n"] = 0
     assert fingers.finger(1).latest()["force_n"] == 1.5
+
+
+def _two_fingers():
+    return ParallelFingers(["a", "b"], corrections=[(1.0, 0.0), (1.0, 0.0)], calibration_factor=1)
+
+
+def test_channels_move_at_the_same_time_and_answer_in_order(monkeypatch):
+    both_moving = threading.Barrier(2, timeout=5)
+
+    def move_to(self, *args):
+        both_moving.wait()  # breaks unless both channels are inside move_to at once
+        time.sleep(0.02 if self.channel == 0 else 0)
+        return {"channel": self.channel, "args": args}
+
+    monkeypatch.setattr(Finger, "move_to", move_to)
+    assert _two_fingers().move_to(-5.0, 0.3, 7500) == [
+        {"channel": 0, "args": (-5.0, 0.3, 7500)},
+        {"channel": 1, "args": (-5.0, 0.3, 7500)},
+    ]
+
+
+def test_a_failed_channel_is_named_after_the_others_finish(monkeypatch):
+    finished = []
+
+    def home(self):
+        if self.channel == 0:
+            raise RuntimeError("did not reach -1.0 mm")
+        time.sleep(0.05)
+        finished.append(self.channel)
+
+    monkeypatch.setattr(Finger, "home", home)
+    with pytest.raises(RuntimeError, match=r"\{0: 'did not reach -1.0 mm'\}"):
+        _two_fingers().home()
+    assert finished == [1]
+
+
+def test_connect_closes_open_ports_when_a_later_one_fails(monkeypatch):
+    opened = set()
+
+    def connect(self):
+        if self.channel == 1:
+            raise OSError("no such port")
+        opened.add(self.channel)
+
+    monkeypatch.setattr(Finger, "connect", connect)
+    monkeypatch.setattr(Finger, "disconnect", lambda self: opened.discard(self.channel))
+    with pytest.raises(OSError, match="no such port"):
+        _two_fingers().connect()
+    assert opened == set()

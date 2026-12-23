@@ -4,6 +4,10 @@ Driver, geometry, labware, and skill changes are recorded here. A site edge does
 
 ## Unreleased
 
+- `Frame.home(controller)` homes one axis at a time in `home_order`, or all at once without one. The reference drivers use it in place of their own loop.
+- `GrblHALController.execute_checked(line)` is public (it was `_execute_checked`). It sends one line and raises unless the reply ends in `ok`. `GrblTelnetController` has it too.
+- `ParallelFingers.home()` and `ParallelFingers.move_to(...)` run every channel at the same time and return one result per channel. If a channel fails, they raise after the others finish. `ParallelFingers.connect()` closes the ports it opened when a later one fails.
+
 ## 0.1.2 - 2026-11-27
 
 - Add the importable Sartorius rLine 5-200 µL end effector as `qubot.end_effector.rline_5_200`, fixed to the existing 0.5 µL/step model specification and first used by IFIM Mini CVD (`mini-cvd-qubot`).

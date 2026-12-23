@@ -1,5 +1,7 @@
 """Opt-in motion. Defaults stay the released safe-height path and 3000 mm/min."""
 
+import pytest
+
 from qubot.gantry.grbl import GrblHALController
 from qubot.gantry.grbl_telnet import GrblTelnetController
 from qubot.geometry import Position
@@ -51,6 +53,26 @@ def test_feed_ceiling_comes_from_settings():
     assert gantry.read_hardware_feed_limits() == 1500
     assert gantry.feed == 1500
     assert gantry._z_feed == 800
+
+
+class _Replies(GrblHALController):
+    def __init__(self, reply):
+        super().__init__(port_name="unused")
+        self.reply = reply
+
+    def execute(self, command: str, value=None, timeout=None):
+        del command, value, timeout
+        return self.reply
+
+
+def test_execute_checked_returns_an_accepted_reply():
+    assert _Replies("[VER:1.1h]\nok").execute_checked("$I") == "[VER:1.1h]\nok"
+
+
+@pytest.mark.parametrize("reply", ["error:9", "ALARM:1\nok", "ok\nerror:20", "[MSG:Caution]", "", None])
+def test_execute_checked_raises_on_anything_else(reply):
+    with pytest.raises(RuntimeError, match="M8 failed"):
+        _Replies(reply).execute_checked("M8")
 
 
 class _Socket:
