@@ -60,6 +60,51 @@ def test_stopping_force_holds_and_none_does_not():
         finger._wait_displacement(-30, 0.05, stopping_force=None)
 
 
+class _PressedFinger(Finger):
+    """An actuator over a sample at -20 mm. Each reading moves it 1 mm towards its target."""
+
+    def __init__(self, jammed=False):
+        super().__init__("unused", 0, slope=1, intercept=0, calibration_factor=1)
+        self.at = self.target = -15.0
+        self.jammed = jammed
+
+    def write_command(self, command):
+        self.target = float(command.split()[1])
+
+    def latest(self):
+        sample = {"displacement_mm": self.at, "force_n": max(0.0, -20.0 - self.at) * 4000}
+        if not (self.jammed and self.target > self.at):
+            self.at += max(-1.0, min(1.0, self.target - self.at))
+        return sample
+
+
+def _press(**options):
+    finger = _PressedFinger(**options)
+    assert finger.move_to(-28.0, 0.3, stopping_force=7500)["stopped_on_force"] is True
+    return finger
+
+
+def test_a_finger_retracts_after_a_force_stop():
+    retracted = _press().move_to(-10.0, 0.3, stopping_force=7500)
+    assert retracted["displacement_mm"] == -10.0
+    assert retracted["stopped_on_force"] is False
+
+
+def test_a_loaded_finger_cannot_press_deeper():
+    finger = _press()
+    held_at = finger.at
+    again = finger.move_to(-28.0, 0.3, stopping_force=7500)
+    assert again["stopped_on_force"] is True
+    assert finger.at == pytest.approx(held_at, abs=1)
+
+
+def test_a_finger_that_cannot_retract_raises(monkeypatch):
+    finger = _press(jammed=True)
+    monkeypatch.setattr("qubot.end_effector.parallel_force_actuator.MOVE_WAIT_TIMEOUT_S", 0.05)
+    with pytest.raises(RuntimeError, match="did not reach -10.0 mm"):
+        finger.move_to(-10.0, 0.3, stopping_force=7500)
+
+
 def test_snapshot_keeps_a_silent_channel():
     fingers = ParallelFingers(["a", "b"], corrections=[(1.0, 0.0), (1.0, 0.0)], calibration_factor=1)
     fingers.finger(1)._latest = {"channel": 1, "force_n": 1.5}

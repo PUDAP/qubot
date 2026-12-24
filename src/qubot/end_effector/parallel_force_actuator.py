@@ -12,7 +12,7 @@ Travel defaults to −30 mm to 0 mm. Correction is `(raw − intercept) / slope`
 
     fingers = ParallelFingers(ports, corrections=[(a0, b0), ...], calibration_factor=...)
 
-``move_to(..., stopping_force=None)`` does not stop on force. A number holds position when ``force_n`` reaches it. The library does not choose that number. No finger stop command is known, so a gantry emergency stop does not stop these actuators.
+``move_to(..., stopping_force=None)`` does not stop on force. A number holds position when ``force_n`` reaches it, except on a move back towards home. The library does not choose that number. No finger stop command is known, so a gantry emergency stop does not stop these actuators.
 """
 
 import threading
@@ -202,12 +202,19 @@ class Finger:
 
         ``None`` does not stop on force. The comparison is ``force_n`` against the
         absolute value of ``stopping_force``. The caller chooses the number and its unit.
+        The stop applies while the finger moves away from home. A move back towards home
+        ignores it, so a finger held on a sample can retract.
 
         Raises:
             ValueError: If the target or speed is outside the actuator range.
             RuntimeError: If the reported displacement does not arrive in time.
         """
         rpm = rpm_for_speed(speed_mm_s)
+        start = self.latest()
+        if start is not None and to_mm > start["displacement_mm"]:
+            # The sample still presses on the sensor when a retract starts. Checking the
+            # force here would hold the finger on the sample again.
+            stopping_force = None
         self.write_command(move_command(to_mm, rpm, self.limits_mm))
         displacement = self._wait_displacement(
             to_mm,
