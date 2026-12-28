@@ -1,5 +1,6 @@
 {
-    "insert_depth": 76,
+    "insert_depth": 69,
+    "takes_blocks": true,
     "ordering": [
         [
             "A1",
@@ -23,8 +24,8 @@
         "brandId": []
     },
     "metadata": {
-        "displayName": "Polyelectric 8 Well Plate 30000 µL",
-        "displayCategory": "wellPlate",
+        "displayName": "Polyelectric 8 Vial Rack 30000 µL",
+        "displayCategory": "tubeRack",
         "displayVolumeUnits": "µL",
         "tags": []
     },
@@ -35,76 +36,76 @@
     },
     "wells": {
         "A1": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 23,
             "y": 58,
-            "z": 3.5
+            "z": 5
         },
         "B1": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 23,
             "y": 28,
-            "z": 3.5
+            "z": 5
         },
         "A2": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 52,
             "y": 58,
-            "z": 3.5
+            "z": 5
         },
         "B2": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 52,
             "y": 28,
-            "z": 3.5
+            "z": 5
         },
         "A3": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 81,
             "y": 58,
-            "z": 3.5
+            "z": 5
         },
         "B3": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 81,
             "y": 28,
-            "z": 3.5
+            "z": 5
         },
         "A4": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 110,
             "y": 58,
-            "z": 3.5
+            "z": 5
         },
         "B4": {
-            "depth": 77,
+            "depth": 69,
             "totalLiquidVolume": 30000,
             "shape": "circular",
             "diameter": 16.9,
             "x": 110,
             "y": 28,
-            "z": 3.5
+            "z": 5
         }
     },
     "groups": [
@@ -129,7 +130,7 @@
         "quirks": [],
         "isTiprack": false,
         "isMagneticModuleCompatible": false,
-        "loadName": "polyelectric_8_wellplate_30000ul"
+        "loadName": "polyelectric_8_vialrack_30000ul"
     },
     "namespace": "custom_beta",
     "version": 1,

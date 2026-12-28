@@ -117,7 +117,7 @@ deck.load_labware("B1", "my_reservoir")                  # edges/<one-qubot>/lab
 deck.load_labware("A2", StandardLabware.from_definition("probe_block", definition_dict))
 ```
 
-Definitions are Opentrons-style JSON (`wells`, `ordering`, `dimensions`) plus `insert_depth`. Loading by name searches the edge's `labware_paths` first, then the bundled `qubot/labware/definitions/`, so an edge can add new labware or override a bundled one without changing qubot. `get_available_labware(paths)` lists both. Bundled: `opentrons_96_tiprack_300ul`, `sartorious_96_tiprack_1000ul`, `polyelectric_96_wellplate_330ul`, `polyelectric_8_wellplate_30000ul`, `bioshake`, `MEA_cell_MTP`, `trash_bin_mof`, `trash_bin_create`.
+Definitions are Opentrons-style JSON (`wells`, `ordering`, `dimensions`) plus `insert_depth`. `takes_blocks: true` marks labware that can have blocks screwed under it: its `zDimension` is without them, so an edge that loads it must ask for their number and add their height. Loading by name searches the edge's `labware_paths` first, then the bundled `qubot/labware/definitions/`, so an edge can add new labware or override a bundled one without changing qubot. `get_available_labware(paths)` lists both. Bundled: `opentrons_96_tiprack_300ul`, `sartorious_96_tiprack_1000ul`, `sartorius_96_wellplate_330ul`, `polyelectric_8_vialrack_30000ul`, `polyelectric_24_vialrack_4000ul`, `bioshake`, `capper_vial_holder`, `MEA_cell_MTP`, `trash_bin_mof`, `trash_bin_create`.
 
 ## Build a site edge
 

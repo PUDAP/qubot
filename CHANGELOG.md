@@ -4,6 +4,15 @@ Driver, geometry, labware, and skill changes are recorded here. A site edge does
 
 ## Unreleased
 
+- Add the labware definition `polyelectric_24_vialrack_4000ul`: a 4 × 6 rack of 4 mL vials, 20 mm apart, first used by the IMRE-MOF PipQuBot XL (`pipqubot-xl`) and SyringeQubot (`syringequbot`). Without blocks it is 50 mm from its underside to the vial opening, and the vial is 43.4 mm deep inside, as the IMRE-MOF operator gave them. Each vial holds 4000 µL.
+- The rack can have blocks screwed under it, and its height is without them. `takes_blocks: true` in the definition says so, and the edge adds the blocks. No code in this package reads it.
+- Rename `polyelectric_8_wellplate_30000ul` to `polyelectric_8_vialrack_30000ul`, because it is a rack of eight vials. An edge that loads the old name must change it. The well positions stay the same.
+- The rack can stand on blocks too, so it has `takes_blocks: true`. An edge that adds blocks must ask for their number.
+- The inside floor of its vials is 5 mm above the rack's underside, as the IMRE-MOF operator gave it. `insert_depth` is 69 mm (was 76), the well depth 69 mm (was 77) and the well `z` 5 mm (was 3.5). An edge that works out Z from `insert_depth` stops 7 mm higher for the same height, so change its heights in the same upgrade.
+- `bioshake`: the vial opening is at 112.5 mm (was 113), the vial is 43.4 mm deep inside (was 43.8), and the well `z` is its floor, 69.1 mm (was 1.7). From `insert_depth`, a target moves 0.1 mm down.
+- Rename `polyelectric_96_wellplate_330ul` to `sartorius_96_wellplate_330ul`, after its maker. Only the name changes. An edge that loads the old name must change it.
+- Add `capper_vial_holder`, a one-vial holder for the PipQuBot XL's capper. The centre of its vial and the height of the opening are placeholders, listed in the file under `to_update`. They keep the capper head fully up until someone measures them.
+
 ## 0.1.2 - 2026-11-27
 
 - Add the importable Sartorius rLine 5-200 µL end effector as `qubot.end_effector.rline_5_200`, fixed to the existing 0.5 µL/step model specification and first used by IFIM Mini CVD (`mini-cvd-qubot`).

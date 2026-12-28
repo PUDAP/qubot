@@ -26,6 +26,37 @@ def test_bundled_labware_loads():
     assert "opentrons_96_tiprack_300ul" in get_available_labware()
 
 
+def test_polyelectric_24_vial_rack_is_a_4_by_6_grid_of_20_mm():
+    rack = StandardLabware("polyelectric_24_vialrack_4000ul")
+    assert rack.display_name == "Polyelectric 24 Vial Rack 4000 µL"
+    assert {well["totalLiquidVolume"] for well in rack.definition["wells"].values()} == {4000}
+    assert get_available_labware()["polyelectric_24_vialrack_4000ul"] == {
+        "rows": ["A", "B", "C", "D"], "cols": ["1", "2", "3", "4", "5", "6"]}
+    for row, name in enumerate("ABCD"):
+        for column in range(6):
+            well = rack.get_well_position(f"{name}{column + 1}")
+            assert (well.x, well.y) == pytest.approx((10.8 + 20 * column, 74.2 - 20 * row))
+
+
+def test_polyelectric_24_vial_rack_height_is_the_rack_alone_without_blocks():
+    rack = StandardLabware("polyelectric_24_vialrack_4000ul")
+    # The rack and its vial are the only height here. The edge adds the blocks under the rack.
+    assert rack.definition["takes_blocks"] is True
+    for well in rack.wells:
+        assert rack.get_height(well) + rack.get_insert_depth() == pytest.approx(rack.get_height())
+    # The BioShake holds the same vial, so its vial has the same inside depth.
+    bioshake = StandardLabware("bioshake")
+    assert rack.get_insert_depth() == bioshake.get_insert_depth()
+
+
+def test_polyelectric_8_vial_rack_can_stand_on_blocks_and_its_floor_is_5_mm_up():
+    rack = StandardLabware("polyelectric_8_vialrack_30000ul")
+    assert rack.definition["takes_blocks"] is True
+    assert len(rack.wells) == 8
+    assert rack.get_height() - rack.get_insert_depth() == 5
+    assert {well["z"] for well in rack.definition["wells"].values()} == {5}
+
+
 def test_edge_folder_adds_labware(tmp_path):
     _custom(tmp_path)
     plate = StandardLabware("edge_plate", search_paths=[tmp_path])

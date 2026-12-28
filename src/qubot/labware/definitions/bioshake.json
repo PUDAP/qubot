@@ -1,5 +1,5 @@
 {
-    "insert_depth": 43.8,
+    "insert_depth": 43.4,
     "ordering": [
         [
             "A1",
@@ -51,224 +51,224 @@
     "dimensions": {
         "xDimension": 127.76,
         "yDimension": 85.48,
-        "zDimension": 113.00
+        "zDimension": 112.5
     },
     "wells": {
         "A1": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 17.88,
             "y": 66.24,
-            "z": 1.7
+            "z": 69.1
         },
         "B1": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 17.88,
             "y": 48.24,
-            "z": 1.7
+            "z": 69.1
         },
         "C1": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 17.88,
             "y": 30.24,
-            "z": 1.7
+            "z": 69.1
         },
         "D1": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 17.88,
             "y": 12.24,
-            "z": 1.7
+            "z": 69.1
         },
         "A2": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 35.88,
             "y": 66.24,
-            "z": 1.7
+            "z": 69.1
         },
         "B2": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 35.88,
             "y": 48.24,
-            "z": 1.7
+            "z": 69.1
         },
         "C2": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 35.88,
             "y": 30.24,
-            "z": 1.7
+            "z": 69.1
         },
         "D2": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 35.88,
             "y": 12.24,
-            "z": 1.7
+            "z": 69.1
         },
         "A3": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 53.88,
             "y": 66.24,
-            "z": 1.7
+            "z": 69.1
         },
         "B3": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 53.88,
             "y": 48.24,
-            "z": 1.7
+            "z": 69.1
         },
         "C3": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 53.88,
             "y": 30.24,
-            "z": 1.7
+            "z": 69.1
         },
         "D3": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 53.88,
             "y": 12.24,
-            "z": 1.7
+            "z": 69.1
         },
         "A4": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 71.88,
             "y": 66.24,
-            "z": 1.7
+            "z": 69.1
         },
         "B4": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 71.88,
             "y": 48.24,
-            "z": 1.7
+            "z": 69.1
         },
         "C4": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 71.88,
             "y": 30.24,
-            "z": 1.7
+            "z": 69.1
         },
         "D4": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 71.88,
             "y": 12.24,
-            "z": 1.7
+            "z": 69.1
         },
         "A5": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 89.88,
             "y": 66.24,
-            "z": 1.7
+            "z": 69.1
         },
         "B5": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 89.88,
             "y": 48.24,
-            "z": 1.7
+            "z": 69.1
         },
         "C5": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 89.88,
             "y": 30.24,
-            "z": 1.7
+            "z": 69.1
         },
         "D5": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 89.88,
             "y": 12.24,
-            "z": 1.7
+            "z": 69.1
         },
         "A6": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 107.88,
             "y": 66.24,
-            "z": 1.7
+            "z": 69.1
         },
         "B6": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 107.88,
             "y": 48.24,
-            "z": 1.7
+            "z": 69.1
         },
         "C6": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 107.88,
             "y": 30.24,
-            "z": 1.7
+            "z": 69.1
         },
         "D6": {
-            "depth": 43.8,
+            "depth": 43.4,
             "totalLiquidVolume": 4000,
             "shape": "circular",
             "diameter": 8.7,
             "x": 107.88,
             "y": 12.24,
-            "z": 1.7
+            "z": 69.1
         }
     },
     "groups": [
@@ -319,5 +319,5 @@
         "y": 0,
         "z": 0
     },
-    "exclusionBuffer": [[0, 0, 0], [0, 0, -43.8]]
+    "exclusionBuffer": [[0, 0, 0], [0, 0, -43.4]]
 }
