@@ -1,0 +1,65 @@
+{
+    "to_update": {
+        "status": "Temporary values, to update. No value below is measured. With these values the capper head stays fully up.",
+        "dimensions.zDimension": "to update: height above the deck, in mm, of the level where the capper head meets the cap of a vial seated in the holder. move_capper measures height_from_bottom from this level. Temporary value 244 gives A = 0 (fully up) at height_from_bottom 0 on PipQuBot XL; anything higher is outside the A travel.",
+        "wells.A1.x, wells.A1.y": "to update: where the gantry must be for the capper head to sit over the vial seat, from the slot origin, in mm. PipQuBot XL applies no head offset, so measure this with the capper head, not the pipette. Temporary value is the centre of a standard plate footprint.",
+        "wells.A1.z, wells.A1.depth, insert_depth": "to update only if a tool is to reach into the seated vial: opening height and inside depth, in mm.",
+        "dimensions.xDimension, dimensions.yDimension": "to update: holder footprint, in mm. Temporary value is the standard plate footprint."
+    },
+    "insert_depth": 0,
+    "ordering": [
+        [
+            "A1"
+        ]
+    ],
+    "brand": {
+        "brand": "Custom",
+        "brandId": []
+    },
+    "metadata": {
+        "displayName": "Capper Vial Holder",
+        "displayCategory": "functionalLabware",
+        "tags": [
+            "to update"
+        ]
+    },
+    "dimensions": {
+        "xDimension": 127.76,
+        "yDimension": 85.48,
+        "zDimension": 244
+    },
+    "wells": {
+        "A1": {
+            "depth": 0,
+            "shape": "circular",
+            "x": 63.88,
+            "y": 42.74,
+            "z": 244
+        }
+    },
+    "groups": [
+        {
+            "metadata": {
+                "wellBottomShape": "flat"
+            },
+            "wells": [
+                "A1"
+            ]
+        }
+    ],
+    "parameters": {
+        "format": "irregular",
+        "quirks": [],
+        "isTiprack": false,
+        "isMagneticModuleCompatible": false,
+        "loadName": "capper_vial_holder"
+    },
+    "namespace": "custom_beta",
+    "version": 1,
+    "schemaVersion": 2,
+    "cornerOffsetFromSlot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    }
+}
