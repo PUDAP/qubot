@@ -1,10 +1,8 @@
 {
     "to_update": {
-        "status": "Temporary values, to update. No value below is measured. With these values the capper head stays fully up.",
-        "dimensions.zDimension": "to update: height above the deck, in mm, of the level where the capper head meets the cap of a vial seated in the holder. move_capper measures height_from_bottom from this level. Temporary value 244 gives A = 0 (fully up) at height_from_bottom 0 on PipQuBot XL; anything higher is outside the A travel.",
-        "wells.A1.x, wells.A1.y": "to update: where the gantry must be for the capper head to sit over the vial seat, from the slot origin, in mm. PipQuBot XL applies no head offset, so measure this with the capper head, not the pipette. Temporary value is the centre of a standard plate footprint.",
-        "wells.A1.z, wells.A1.depth, insert_depth": "to update only if a tool is to reach into the seated vial: opening height and inside depth, in mm.",
-        "dimensions.xDimension, dimensions.yDimension": "to update: holder footprint, in mm. Temporary value is the standard plate footprint."
+        "status": "Placeholders, until someone measures the holder. With them the capper head stays fully up.",
+        "wells.A1.x, wells.A1.y": "The centre of the vial, from the slot origin, in mm.",
+        "dimensions.zDimension": "The height of the vial's opening above the deck, in mm. wells.A1.z, depth and insert_depth follow from it and the vial's inside depth."
     },
     "insert_depth": 0,
     "ordering": [

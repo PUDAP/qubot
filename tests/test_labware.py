@@ -49,6 +49,14 @@ def test_polyelectric_24_vial_rack_height_is_the_rack_alone_without_blocks():
     assert rack.get_insert_depth() == bioshake.get_insert_depth()
 
 
+def test_polyelectric_8_vial_rack_can_stand_on_blocks_and_its_floor_is_5_mm_up():
+    rack = StandardLabware("polyelectric_8_vialrack_30000ul")
+    assert rack.definition["takes_blocks"] is True
+    assert len(rack.wells) == 8
+    assert rack.get_height() - rack.get_insert_depth() == 5
+    assert {well["z"] for well in rack.definition["wells"].values()} == {5}
+
+
 def test_edge_folder_adds_labware(tmp_path):
     _custom(tmp_path)
     plate = StandardLabware("edge_plate", search_paths=[tmp_path])
