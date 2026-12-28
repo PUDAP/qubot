@@ -93,6 +93,18 @@ class Frame:
                 continue
             controller.set_axis_limits(axis, low, high)
 
+    def home(self, controller) -> None:
+        """Home the gantry: one axis at a time in ``home_order``, or all at once without one.
+
+        An axis missing from ``home_order`` is not homed. This moves the machine, and
+        nothing in qubot calls it for the edge.
+        """
+        if not self.home_order:
+            controller.home()
+            return
+        for axis in self.home_order:
+            controller.home(axis)
+
     def slot_names(self, rows: Optional[int] = None, cols: Optional[int] = None) -> list[str]:
         """Deck slot names, ``A1`` upward. Defaults to the frame's default deck."""
         from ..labware.deck import slot_names

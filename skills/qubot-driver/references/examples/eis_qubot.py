@@ -94,11 +94,7 @@ class Driver:
         Returns:
             bool: True once homing finished.
         """
-        if FRAME.home_order:
-            for axis in FRAME.home_order:
-                self._gantry.home(axis)
-        else:
-            self._gantry.home()
+        FRAME.home(self._gantry)
         return True
 
     @command

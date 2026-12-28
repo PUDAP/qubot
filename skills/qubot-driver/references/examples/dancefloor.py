@@ -91,11 +91,7 @@ class Driver:
         """
         if not self._chamber.vented:
             raise RuntimeError("Vent the chamber before homing.")
-        if FRAME.home_order:
-            for axis in FRAME.home_order:
-                self._gantry.home(axis)
-        else:
-            self._gantry.home()
+        FRAME.home(self._gantry)
         self._chamber.mark_homed()
         return True
 

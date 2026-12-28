@@ -31,6 +31,11 @@ Each file has:
 - The `shutdown` and `estop` hooks.
 - The basic commands `home`, `move_absolute`, `move_relative`, and `get_position`, with review-me `@safety` text.
 
+Call these instead of writing them again in an edge:
+- `FRAME.home(gantry)` homes in the frame's `home_order`, or every axis at once without one.
+- `gantry.execute_checked("M8")` sends one GRBL line and raises unless the reply ends in `ok` (serial and telnet controllers).
+- `ParallelFingers.home()` and `.move_to(...)` run every channel at the same time.
+
 The docstring keeps the machine's notes, open limit questions, and the commands its earlier edge advertised. Machine-specific commands (aspirate, grip, lamp, press) are written per edge on top of these.
 
 ## Where a finished edge lives

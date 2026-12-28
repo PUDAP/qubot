@@ -12,11 +12,12 @@ Travel defaults to −30 mm to 0 mm. Correction is `(raw − intercept) / slope`
 
     fingers = ParallelFingers(ports, corrections=[(a0, b0), ...], calibration_factor=...)
 
-``move_to(..., stopping_force=None)`` does not stop on force. A number holds position when ``force_n`` reaches it. The library does not choose that number. No finger stop command is known, so a gantry emergency stop does not stop these actuators.
+``move_to(..., stopping_force=None)`` does not stop on force. A number holds position when ``force_n`` reaches it, except on a move back towards home. The library does not choose that number. No finger stop command is known, so a gantry emergency stop does not stop these actuators.
 """
 
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import serial
 
@@ -201,12 +202,19 @@ class Finger:
 
         ``None`` does not stop on force. The comparison is ``force_n`` against the
         absolute value of ``stopping_force``. The caller chooses the number and its unit.
+        The stop applies while the finger moves away from home. A move back towards home
+        ignores it, so a finger held on a sample can retract.
 
         Raises:
             ValueError: If the target or speed is outside the actuator range.
             RuntimeError: If the reported displacement does not arrive in time.
         """
         rpm = rpm_for_speed(speed_mm_s)
+        start = self.latest()
+        if start is not None and to_mm > start["displacement_mm"]:
+            # The sample still presses on the sensor when a retract starts. Checking the
+            # force here would hold the finger on the sample again.
+            stopping_force = None
         self.write_command(move_command(to_mm, rpm, self.limits_mm))
         displacement = self._wait_displacement(
             to_mm,
@@ -308,8 +316,13 @@ class ParallelFingers:
         ]
 
     def connect(self) -> None:
-        for finger in self.fingers:
-            finger.connect()
+        """Open every port. If one does not open, close the others and raise."""
+        try:
+            for finger in self.fingers:
+                finger.connect()
+        except Exception:
+            self.disconnect()
+            raise
 
     def disconnect(self) -> None:
         for finger in self.fingers:
@@ -319,6 +332,43 @@ class ParallelFingers:
         if not 0 <= channel < len(self.fingers):
             raise ValueError(f"Channel {channel} is not one of 0 to {len(self.fingers) - 1}")
         return self.fingers[channel]
+
+    def home(self) -> list[dict]:
+        """Home every channel at the same time. One result per channel, in channel order.
+
+        Raises:
+            RuntimeError: If a channel fails. It is raised after the other channels
+                finish, and it names each failed channel.
+        """
+        return self._together(Finger.home)
+
+    def move_to(
+        self,
+        to_mm: float,
+        speed_mm_s: float,
+        stopping_force: float | None = None,
+    ) -> list[dict]:
+        """Move every channel to one displacement at the same time, as ``Finger.move_to`` does.
+
+        Each channel stops on its own force. One result per channel, in channel order.
+
+        Raises:
+            RuntimeError: If a channel fails. It is raised after the other channels
+                finish, and it names each failed channel.
+        """
+        return self._together(Finger.move_to, to_mm, speed_mm_s, stopping_force)
+
+    def _together(self, action, *args) -> list[dict]:
+        with ThreadPoolExecutor(max_workers=len(self.fingers)) as pool:
+            running = [pool.submit(action, finger, *args) for finger in self.fingers]
+        errors = {
+            finger.channel: str(done.exception())
+            for finger, done in zip(self.fingers, running)
+            if done.exception() is not None
+        }
+        if errors:
+            raise RuntimeError(f"Finger command failed: {errors}")
+        return [done.result() for done in running]
 
     def snapshot(self) -> dict:
         """Latest parsed sample on each channel. A channel with no line yet is channel only.

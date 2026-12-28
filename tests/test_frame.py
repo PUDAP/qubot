@@ -6,9 +6,13 @@ from qubot.gantry import Frame
 class Recorder:
     def __init__(self):
         self.calls = []
+        self.homed = []
 
     def set_axis_limits(self, axis, low, high):
         self.calls.append((axis, low, high))
+
+    def home(self, axis=None):
+        self.homed.append(axis)
 
 
 def frame(**overrides):
@@ -57,3 +61,27 @@ def test_soft_limits_must_sit_inside_the_frame():
         frame().apply_axis_limits(recorder, {"A": (0, 1)})
     with pytest.raises(ValueError):
         frame().apply_axis_limits(recorder, {"X": (-5, -5)})
+
+
+def test_home_follows_the_home_order():
+    recorder = Recorder()
+    frame(home_order=("Y", "X")).home(recorder)
+    assert recorder.homed == ["Y", "X"]
+
+
+def test_home_without_an_order_homes_every_axis_at_once():
+    recorder = Recorder()
+    frame().home(recorder)
+    assert recorder.homed == [None]
+
+
+def test_home_stops_at_the_first_axis_that_fails():
+    class Jammed(Recorder):
+        def home(self, axis=None):
+            super().home(axis)
+            raise RuntimeError("alarm")
+
+    jammed = Jammed()
+    with pytest.raises(RuntimeError):
+        frame(home_order=("Y", "X")).home(jammed)
+    assert jammed.homed == ["Y"]
